@@ -1,0 +1,89 @@
+<div class="container py-4">
+
+  <h3 class="mb-4 fw-bold">🛒 Cart Review</h3>
+
+  
+  <div *ngIf="cartItems().length === 0" class="alert alert-warning">
+    Your cart is empty 🛍️
+  </div>
+
+  
+  <div *ngIf="cartItems().length > 0" class="row g-4">
+
+    
+    <div class="col-md-8">
+
+      <div class="card shadow-sm p-3 mb-3" *ngFor="let item of cartItems(); trackBy: trackById">
+
+        <div class="d-flex align-items-center gap-3">
+
+          
+          <img
+            [src]="item.thumbnail"
+            width="70"
+            height="70"
+            style="object-fit: contain;"
+          />
+
+          
+          <div class="flex-grow-1">
+
+            <h6 class="mb-1">{{ item.title }}</h6>
+
+            <p class="text-muted small mb-1">
+              Price: ₹{{ item.price }}
+            </p>
+
+            <p class="small mb-0">
+              Quantity:
+              <strong>{{ item.qty }}</strong>
+            </p>
+
+          </div>
+
+          
+          <button class="btn btn-sm btn-outline-danger">
+            Remove
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    
+    <div class="col-md-4">
+
+      <div class="card shadow-sm p-3 sticky-top" style="top: 20px;">
+
+        <h5 class="mb-3">Price Details</h5>
+
+        <div class="d-flex justify-content-between">
+          <span>Subtotal</span>
+          <strong>₹{{ subtotal() }}</strong>
+        </div>
+
+        <div class="d-flex justify-content-between">
+          <span>Tax (18%)</span>
+          <strong>₹{{ tax() }}</strong>
+        </div>
+
+        <hr />
+
+        <div class="d-flex justify-content-between fs-5">
+          <span>Total</span>
+          <strong class="text-primary">₹{{ total() }}</strong>
+        </div>
+
+        <button class="btn btn-primary w-100 mt-3" (click)="goNext()">
+          Continue to Checkout
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

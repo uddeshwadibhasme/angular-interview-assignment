@@ -1,0 +1,32 @@
+<header class="navbar">
+
+  
+  <div class="logo" routerLink="/shop">
+    🛒 MyShop
+  </div>
+
+  
+  <div class="search">
+    <input type="text" placeholder="Search products..." />
+  </div>
+
+  
+  <div class="actions">
+
+    <a routerLink="/shop" class="link">Shop</a>
+
+    <a routerLink="/admin" class="link" *ngIf="true">
+      Admin
+    </a>
+
+    <div class="cart">
+      🛒 <span>Cart (0)</span>
+    </div>
+
+    <button class="logout">
+      Logout
+    </button>
+
+  </div>
+
+</header>

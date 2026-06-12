@@ -1,0 +1,31 @@
+[
+  {
+    "key": "name",
+    "label": "Full Name",
+    "type": "text",
+    "validators": ["required"]
+  },
+  {
+    "key": "phone",
+    "label": "Phone",
+    "type": "text",
+    "validators": ["required"]
+  },
+  {
+    "key": "address",
+    "label": "Address",
+    "type": "text",
+    "validators": ["required"]
+  },
+  {
+    "key": "city",
+    "label": "City",
+    "type": "text"
+  },
+  {
+    "key": "pincode",
+    "label": "Pincode",
+    "type": "text",
+    "validators": ["required"]
+  }
+]

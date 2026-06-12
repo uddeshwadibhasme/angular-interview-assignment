@@ -1,0 +1,53 @@
+<div class="container py-4">
+
+  <h3 class="mb-4 fw-bold">🚚 Delivery Details</h3>
+
+  
+  <div class="card shadow-sm p-4" *ngIf="form">
+
+    <form [formGroup]="form">
+
+      <div class="row g-3">
+
+        @for(field of fields; track field.key) {
+
+          <div class="col-md-6">
+
+            <label class="form-label">
+              {{ field.label }}
+            </label>
+
+            <input
+              class="form-control"
+              [type]="field.type"
+              [formControlName]="field.key"
+              [placeholder]="'Enter ' + field.label"
+            />
+
+            
+            @if(form.get(field.key)?.touched && form.get(field.key)?.invalid) {
+              <small class="text-danger">
+                {{ field.label }} is required
+              </small>
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    </form>
+
+  </div>
+
+  
+  <div class="d-flex justify-content-end mt-4">
+
+    <button class="btn btn-primary px-4" (click)="next()">
+      Continue to Payment →
+    </button>
+
+  </div>
+
+</div>

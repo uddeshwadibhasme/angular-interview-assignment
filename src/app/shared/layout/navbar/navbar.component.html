@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+
+    
+    <a class="navbar-brand fw-bold" routerLink="/shop">
+        🛒 MyShop
+    </a>
+
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    
+    <div class="collapse navbar-collapse" id="navMenu">
+
+        
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0" >
+
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/shop" *ngIf="isLoggedIn()">Shop</a>
+            </li>
+        </ul>
+
+        
+        <form class="d-flex me-3" *ngIf="isLoggedIn()">
+            <input class="form-control me-2" type="search" placeholder="Search products..." />
+        </form>
+
+        
+        <div class="d-flex align-items-center gap-3">
+
+            
+            <a routerLink="/shop/cart" class="btn btn-outline-light position-relative" *ngIf="isLoggedIn()">
+
+                🛒 Cart
+
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {{ cartService.cartCount() }}
+                </span>
+
+            </a>
+
+            <div *ngIf="isLoggedIn()">
+                <button class="btn btn-danger" (click)="logout()">
+                    Logout
+                </button>
+            </div>
+
+            <div *ngIf="!isLoggedIn()">
+                <a routerLink="/login" class="btn btn-primary">
+                    Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>

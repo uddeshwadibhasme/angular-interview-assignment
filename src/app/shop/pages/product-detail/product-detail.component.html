@@ -1,0 +1,92 @@
+<div class="container py-4">
+
+  <div class="row g-4">
+
+    
+    <div class="col-md-5">
+
+      <div class="card shadow-sm p-3 text-center">
+
+        <img
+          [src]="product.thumbnail"
+          class="img-fluid"
+          style="max-height: 350px; object-fit: contain;"
+        />
+
+      </div>
+
+    </div>
+
+    
+    <div class="col-md-7">
+
+      <h3 class="fw-bold">
+        {{ product.title }}
+      </h3>
+
+      <p class="text-muted mb-2">
+        Category: {{ product.category }}
+      </p>
+
+      <h4 class="text-primary mb-3">
+        ₹ {{ product.price }}
+      </h4>
+
+      <p>
+        Stock:
+        <span [class.text-success]="product.stock > 0"
+              [class.text-danger]="product.stock === 0">
+
+          {{ product.stock }}
+
+        </span>
+      </p>
+
+      <hr />
+
+      
+      <div class="d-flex gap-2">
+
+        <button
+          class="btn btn-primary px-4"
+          (click)="addToCart()"
+          [disabled]="product.stock === 0">
+
+          🛒 Add to Cart
+        </button>
+
+        <button
+          class="btn btn-outline-secondary"
+          routerLink="/shop">
+
+          ← Back to Shop
+        </button>
+
+      </div>
+
+      <hr />
+
+      
+      <div class="alert alert-light border mt-3">
+
+        <h6>Product Highlights</h6>
+
+        <ul class="mb-0 small text-muted">
+          <li>Free Delivery Available</li>
+          <li>7 Days Return Policy</li>
+          <li>Secure Payment</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+@if(message){
+  <div class="alert alert-success mt-3">
+    {{ message }}
+  </div>
+}

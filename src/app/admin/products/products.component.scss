@@ -1,0 +1,30 @@
+th {
+  cursor: pointer;
+}
+
+.stock-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #e3f2fd;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.table th {
+    user-select: none;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.badge {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.btn {
+    border-radius: 8px;
+}
